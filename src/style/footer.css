@@ -1,0 +1,132 @@
+/* ===== FOOTER UTAMA ===== */
+.footer {
+  background: #0f172a; /* Warna biru gelap elegan */
+  padding: 40px 50px 30px;
+  margin-top: 60px;
+  border-top: 4px solid #2563eb;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.8fr; /* Proporsi: Kiri lebih lebar, Kanan untuk maps */
+  gap: 40px;
+  align-items: start;
+}
+
+/* ===== KOLOM KIRI ===== */
+.footer-col-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-logo {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+.footer-desc {
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+.footer-desc span {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* ===== KOLOM TENGAH (PAGES) ===== */
+.footer-title {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  letter-spacing: 0.5px;
+  position: relative;
+}
+/* Garis bawah title */
+.footer-title::after {
+  content: '';
+  display: none;
+  width: 30px;
+  height: 3px;
+  background: #2563eb;
+  margin-top: 6px;
+  border-radius: 2px;
+}
+
+.footer-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-menu li a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.footer-menu li a:hover {
+  color: #60a5fa; /* Biru terang */
+  transform: translateX(4px);
+}
+
+/* ===== KOLOM KANAN (MAPS) ===== */
+.map-wrapper {
+  width: 100%;
+  height: 180px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border: 2px solid #1e293b;
+}
+
+.map-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* ===== RESPONSIVE (Tablet & HP) ===== */
+@media (max-width: 992px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr; /* 2 kolom: Kiri + (Tengah & Kanan gabung) */
+    gap: 30px;
+  }
+  .footer-col-right {
+    grid-column: span 2; /* Maps ambil 2 kolom */
+  }
+  .map-wrapper {
+    height: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 30px 20px;
+  }
+  .footer-container {
+    grid-template-columns: 1fr; /* 1 kolom semua */
+    gap: 30px;
+  }
+  .footer-col-right {
+    grid-column: span 1;
+  }
+  .map-wrapper {
+    height: 200px;
+  }
+  .footer-logo {
+    height: 50px;
+  }
+}
